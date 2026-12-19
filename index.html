@@ -550,8 +550,17 @@ footer{width:100%;background:var(--panel);border-top:1px solid var(--line);color
         <a class="outline-btn" id="giscus-github-link" href="https://github.com/kennypwennyoi/sati-cc/discussions" target="_blank" rel="noreferrer">open on GitHub ↗</a>
       </div>
 
+      <div class="terminal-panel" style="margin-bottom:16px">
+        <div class="panel-title"><span>announcement</span><span>launch notice</span></div>
+        <ul class="policy-list">
+          <li><strong>sati.cc.cd is live:</strong> Claim a free <code>yourproject.sati.cc.cd</code> subdomain over HTTPS pointing to any static GitHub Pages site (<code>https://*.github.io</code>) with your verified <code>@satiengg.in</code> Google account — no manual approval needed.</li>
+          <li><strong>Quota &amp; self-service:</strong> 1 subdomain per account by default (up to 20 on request via <a class="inline-link" href="mailto:contact@sati.cc.cd">contact@sati.cc.cd</a> from your college email with branch, year, and project details). Edit targets or release active handles anytime.</li>
+          <li><strong>Walkthrough &amp; support:</strong> Watch <a class="inline-link" href="https://www.youtube.com/watch?v=X38QUEoJtCc" target="_blank" rel="noreferrer">How to claim sati.cc.cd subdomain ↗</a> (also under <strong>Guides</strong>). Bugs: <code>report@sati.cc.cd</code> · Misuse: <code>abuse@sati.cc.cd</code>.</li>
+        </ul>
+      </div>
+
       <div class="terminal-panel giscus-panel">
-        <div class="giscus-hint">sign in with your GitHub account to post announcements, ask setup questions, or showcase a live <code>*.sati.cc.cd</code> project.</div>
+        <div class="giscus-hint">sign in with your GitHub account below to react or comment on Discussion #4.</div>
         <div id="giscus-board"></div>
       </div>
     </section>
@@ -836,21 +845,14 @@ function mountGiscus(){
   if(giscusMounted)return;
   var el=document.getElementById('giscus-board');
   if(!el)return;
-  if(GISCUS_CONFIG.repo.indexOf('YOUR_USERNAME')>-1||GISCUS_CONFIG.repoId==='YOUR_REPO_ID'){
-    el.innerHTML='<div class="empty-note">giscus ready: replace GITHUB_REPO and GISCUS_CONFIG (repoId, categoryId) in index.html to load live GitHub Discussions here.</div>';
-    return;
-  }
   giscusMounted=true;
-  el.innerHTML='';
+  el.innerHTML='<div class="empty-note" id="giscus-loading">loading discussion #4...</div><div class="giscus"></div>';
   var s=document.createElement('script');
   s.src='https://giscus.app/client.js';
   s.setAttribute('data-repo',GISCUS_CONFIG.repo);
   s.setAttribute('data-repo-id',GISCUS_CONFIG.repoId);
-  s.setAttribute('data-category',GISCUS_CONFIG.category);
-  s.setAttribute('data-category-id',GISCUS_CONFIG.categoryId);
-  s.setAttribute('data-mapping','specific');
-  s.setAttribute('data-term','sati-cc-cd-giscus');
-  s.setAttribute('data-strict','0');
+  s.setAttribute('data-mapping','number');
+  s.setAttribute('data-term','4');
   s.setAttribute('data-reactions-enabled','1');
   s.setAttribute('data-emit-metadata','0');
   s.setAttribute('data-input-position','top');
@@ -858,6 +860,14 @@ function mountGiscus(){
   s.setAttribute('data-lang','en');
   s.crossOrigin='anonymous';
   s.async=true;
+  s.onload=function(){
+    var ld=document.getElementById('giscus-loading');
+    if(ld&&ld.parentNode)ld.parentNode.removeChild(ld);
+  };
+  s.onerror=function(){
+    var ld=document.getElementById('giscus-loading');
+    if(ld)ld.innerHTML='could not load Giscus here. <a class="inline-link" href="'+repoBaseUrl+'/discussions/4" target="_blank" rel="noreferrer">Open Discussion #4 on GitHub ↗</a>';
+  };
   el.appendChild(s);
 }
 
