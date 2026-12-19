@@ -74,4 +74,4 @@ You can also ask setup questions or suggest a new guide in the **Discussions** t
 
 ## Acknowledgments
 
-Thanks to [DNSHE](https://dnshe.com), [GitHub](https://github.com), and [Cloudflare](https://cloudflare.com) for the domain, hosting, and edge infrastructure that make `sati.cc.cd` possible.
+Thanks to [DNSHE](https://dnshe.com), [GitHub](https://github.com), and [Cloudflare](https://cloudflare.com) for the domain, hosting, and infrastructure that make `sati.cc.cd` possible.
